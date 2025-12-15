@@ -1,0 +1,25 @@
+models:
+  - name : dim_movies
+    description: Dimension table contains movies related data
+    columns:
+      - name: movie_id
+        description: Primary key of the movie
+        tests:
+          - not_null
+      - name: movie_title
+        description: title of the movie
+        tests:
+          - not_null
+      - name: genre_array
+        description: list of genres in array format
+      - name: genres
+        description: Raw genre string from sources
+  
+  - name: dim_users
+    description: Dimension table of unique users from both ratings and tags
+    columns:
+      - name: user_id
+        description: unique id per user
+        tests:
+          - unique
+          - not_null      
